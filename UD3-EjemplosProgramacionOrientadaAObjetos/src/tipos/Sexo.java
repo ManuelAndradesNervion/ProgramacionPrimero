@@ -1,5 +1,5 @@
 package tipos;
 
 public enum Sexo {
-	Masculino, Femenino;
+	HOMBRE,MUJER
 }
