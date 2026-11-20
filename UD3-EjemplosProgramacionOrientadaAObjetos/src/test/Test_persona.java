@@ -35,7 +35,7 @@ public class TestPersona {
 		
 		//p1.edad=-34;
 		p1.setEdad(-34);
-		System.out.println(p2);
+		System.out.println(p1);
 		
 	}
 
