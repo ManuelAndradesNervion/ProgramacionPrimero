@@ -106,6 +106,14 @@ public class Biblioteca {
 		return ans;
 	}
 
+	public Double valorTotalHorasJugadas() {
+		Double ans = 0.0;
+		for (JuegoBiblioteca juego : videojuegos) {
+			ans += juego.getHorasJugadas();
+		}
+		return ans;
+	}
+
 	public void addAmigo(Usuario amigo) {
 		amigos.add(amigo);
 	}
@@ -114,4 +122,9 @@ public class Biblioteca {
 		amigos.remove(amigo);
 	}
 
+	public void mostrarAmigos() {
+		for (Usuario usuario : amigos) {
+			System.out.println(usuario);
+		}
+	}
 }
