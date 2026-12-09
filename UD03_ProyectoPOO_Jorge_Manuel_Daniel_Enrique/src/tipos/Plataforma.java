@@ -28,7 +28,7 @@ public class Plataforma {
 	}
 
 	public void setVideojuegos(List<Videojuego> videojuegos) {
-		this.videojuegos = videojuegos;
+		this.videojuegos = videojuegos
 	}
 
 	public Tienda getTienda() {
