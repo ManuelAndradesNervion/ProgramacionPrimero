@@ -1,60 +1,125 @@
 package tipos;
 
+import java.util.ArrayList;
+
+import java.util.Comparator;
+
 import java.util.List;
 
 public class Tienda {
-	private List<Videojuego> catalogo;
-	private List<Videojuego> ofertas;
 
-	public Tienda(List<Videojuego> catalogo, List<Videojuego> ofertas) {
-		if (catalogo.size() <= 0) {
-			throw new IllegalArgumentException("No hay videojuegos en el catálogo");
-		}
-	}
+private List<Videojuego> catalogo;
 
-	public void añadirVideojuego(Videojuego videojuego) {
-		catalogo.add(videojuego);
-	}
+public Tienda(List<Videojuego> catalogo) {
 
-	public void eliminarVideojuego(Videojuego videojuego) {
-		catalogo.remove(videojuego);
-	}
+if (catalogo.size() <= 0) {
 
-	public String buscarVideojuego(String name) {
-		String ans = "no se encontró el videojuego.";
-		for (Videojuego videojuego : catalogo) {
-			if (videojuego.getNombre().equals(name)) {
-				ans = name;
-				break;
-			}
-		}
-		return ans;
-	}
+throw new IllegalArgumentException("No hay videojuegos en el catálogo");
 
-	public void mostrarCatalogo() {
-		for (Videojuego videojuego : catalogo) {
-			System.out.println(videojuego.getNombre());
-		}
-	}
+}
 
-	public void filtrarPorGenero(Videojuego videojuego) {
+this.catalogo = new ArrayList<Videojuego>(catalogo);
 
-	}
+}
 
-	public List<Videojuego> getCatalogo() {
-		return catalogo;
-	}
+public List<Videojuego> getCatalogo() {
 
-	public void setCatalogo(List<Videojuego> catalogo) {
-		this.catalogo = catalogo;
-	}
+return new ArrayList<Videojuego>(catalogo);
 
-	public List<Videojuego> getOfertas() {
-		return ofertas;
-	}
+}
 
-	public void setOfertas(List<Videojuego> ofertas) {
-		this.ofertas = ofertas;
-	}
+public void añadirVideojuego(Videojuego videojuego) {
+
+catalogo.add(videojuego);
+
+}
+
+public void eliminarVideojuego(Videojuego videojuego) {
+
+catalogo.remove(videojuego);
+
+}
+
+public void mostrarCatalogo() {
+
+for (Videojuego videojuego : catalogo) {
+
+System.out.println(videojuego.getNombre());
+
+}
+
+}
+
+public List<Videojuego> videojuegosOferta() {
+
+List<Videojuego> res = new ArrayList<Videojuego>();
+
+for (Videojuego videojuego : catalogo) {
+
+if (videojuego.getDescuento()) {
+
+res.add(videojuego);
+
+}
+
+}
+
+return res;
+
+}
+
+public Videojuego buscaVideojuego(String n) {
+
+Videojuego ans = null;
+
+for (Videojuego videojuego : catalogo) {
+
+if (videojuego.getNombre().equals(n)) {
+
+ans = videojuego;
+
+}
+
+}
+
+return ans;
+
+}
+
+public List<Videojuego> filtraGenero(String n) {
+
+List<Videojuego> ans = new ArrayList<Videojuego>();
+
+for (Videojuego videojuego : catalogo) {
+
+if (videojuego.getGenero().equals(n)) {
+
+ans.add(videojuego);
+
+}
+
+}
+
+return ans;
+
+}
+
+public List<Videojuego> ordenarPorPrecio() {
+
+List<Videojuego> res = new ArrayList<>(catalogo);
+
+res.sort(Comparator.comparing(Videojuego::getPrecio));
+
+return res;
+
+}
+
+@Override
+
+public String toString() {
+
+return "Tienda [catalogo=" + catalogo + "]";
+
+}
 
 }
