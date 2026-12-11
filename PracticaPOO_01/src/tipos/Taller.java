@@ -117,15 +117,15 @@ public class Taller {
 	}
 
 	public double getCosteTotalRecursivo() {
-		return getCosteTotalRecursivo(0);
+		return aux(0);
 	}
 
-	private double getCosteTotalRecursivo(int indice) {
+	private double aux(int indice) {
 		double res = 0.0;
 		if (indice == coches.size()) {
 			return res;
 		} else {
-			return coches.get(indice).getCosteReparacion() + getCosteTotalRecursivo(indice + 1);
+			return coches.get(indice).getCosteReparacion() + aux(indice + 1);
 		}
 	}
 

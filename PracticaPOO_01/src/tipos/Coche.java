@@ -14,7 +14,7 @@ public class Coche {
 		if (matricula == null || matricula.isBlank() || modelo == null || modelo.isBlank() || kilometros == null
 				|| kilometros < 0 || costeReparacion == null || costeReparacion < 0.0 || tipoAveria == null
 				|| tipoAveria.isBlank()) {
-			throw new IllegalArgumentException("Hay algo vacío.");
+			throw new IllegalArgumentException("Hay algo vacío o dato inválido.");
 		}
 		this.matricula = matricula;
 		this.modelo = modelo;
