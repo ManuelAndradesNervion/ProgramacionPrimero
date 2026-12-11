@@ -11,8 +11,8 @@ public class Coche {
 	private String tipoAveria;
 
 	public Coche(String matricula, String modelo, Integer kilometros, Double costeReparacion, String tipoAveria) {
-		if (matricula.equals(null) || matricula.isBlank() || modelo.equals(null) || modelo.isBlank() || kilometros == null
-				|| kilometros < 0 || costeReparacion == null || costeReparacion < 0.0 || tipoAveria.equals(null)
+		if (matricula == null || matricula.isBlank() || modelo == null || modelo.isBlank() || kilometros == null
+				|| kilometros < 0 || costeReparacion == null || costeReparacion < 0.0 || tipoAveria == null
 				|| tipoAveria.isBlank()) {
 			throw new IllegalArgumentException("Hay algo vacío.");
 		}
@@ -64,7 +64,6 @@ public class Coche {
 			throw new IllegalArgumentException("El porcentaje está mal.");
 		}
 		return costeReparacion -= costeReparacion * (porcentaje) / 100;
-
 	}
 
 	public Double calcularPrecioConIva() {
