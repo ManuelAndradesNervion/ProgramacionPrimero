@@ -49,4 +49,28 @@ public class Ludoteca {
 		}
 		return ans;
 	}
+
+	public List<Videojuego> obtenerPendientes() {
+		List<Videojuego> pendientes = new ArrayList<>();
+		for (Videojuego videojuego : videojuegos) {
+			if (videojuego.getCompletado().equals(false)) {
+				pendientes.add(videojuego);
+			}
+		}
+		return pendientes;
+	}
+
+	public Videojuego masJugado() {
+		Integer minutos = 0;
+		Videojuego res = null;
+		if (videojuegos != null) {
+			for (Videojuego videojuego : videojuegos) {
+				if (res == null || videojuego.getMinutosJugados() > minutos) {
+					res = videojuego;
+					minutos = videojuego.getMinutosJugados();
+				}
+			}
+		}
+		return res;
+	}
 }
