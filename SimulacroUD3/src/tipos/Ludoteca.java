@@ -49,7 +49,7 @@ public class Ludoteca {
 	public List<Videojuego> obtenerPendientes() {
 		List<Videojuego> pendientes = new ArrayList<>();
 		for (Videojuego videojuego : videojuegos) {
-			if (videojuego.getCompletado() == false) {
+			if (videojuego.getCompletado().equals(false)) {
 				pendientes.add(videojuego);
 			}
 		}
@@ -57,17 +57,17 @@ public class Ludoteca {
 	}
 
 	public Videojuego masJugado() {
-		Videojuego ans = null;
-		Integer valorActMinutos = -1;
+		Integer minutos = 0;
+		Videojuego res = null;
 		if (videojuegos != null) {
-			for (int i = 0; i < videojuegos.size(); i++) {
-				if (videojuegos.get(i).getMinutosJugados() > valorActMinutos) {
-					valorActMinutos = videojuegos.get(i).getMinutosJugados();
-					ans = videojuegos.get(i);
+			for (Videojuego videojuego : videojuegos) {
+				if (res == null || videojuego.getMinutosJugados() > minutos) {
+					res = videojuego;
+					minutos = videojuego.getMinutosJugados();
 				}
 			}
 		}
-		return ans;
+		return res;
 	}
 
 	public Integer contarParejas(Integer objetivo) {
@@ -144,4 +144,5 @@ public class Ludoteca {
 		}
 		return ans;
 	}
+
 }

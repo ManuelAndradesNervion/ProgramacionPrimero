@@ -5,6 +5,7 @@ import tipos.Videojuego;
 
 public class TestProyecto {
 	public static void main(String[] args) {
+<<<<<<< HEAD
 		Videojuego videojuego1 = new Videojuego("V01", "Primer Videojuego", 90, false);
 		Videojuego videojuego2 = new Videojuego("V02", "Segundo Videojuego", 120, true);
 		Videojuego videojuego3 = new Videojuego("V03", "Tercer Videojuego", 30, false);
@@ -31,3 +32,18 @@ public class TestProyecto {
 		System.out.println("Is there a number that is bigger than the previous one and the next one?: " + ludoteca.firstLocalMaximum());
 	}
 }
+=======
+		Videojuego V01 = new Videojuego("V01", "Juego1", 90, false);
+		Videojuego V02 = new Videojuego("V02", "Juego2", 120, true);
+		Videojuego V03 = new Videojuego("V03", "Juego3", 30, false);
+		Videojuego V04 = new Videojuego("V01", "Juego4", 180, true);
+
+		Ludoteca ludoteca = new Ludoteca("Biblioteca papoteMalote");
+		ludoteca.agregarVideojuego(V01);
+		ludoteca.agregarVideojuego(V02);
+		ludoteca.agregarVideojuego(V03);
+		ludoteca.agregarVideojuego(V04);
+
+	}
+}
+>>>>>>> branch 'main' of https://github.com/ManuelAndradesNervion/ProgramacionPrimero.git
